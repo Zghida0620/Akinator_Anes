@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Connexion - Akinator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg-overlay">
+    <div class="wrapper">
+        <div class="nav">
+            <div class="nav-left">
+                <div class="brand">Akinator <span class="badge">Connexion</span></div>
+            </div>
+            <div class="nav-right">
+                <a href="index.php">Accueil</a>
+                <a href="quiz.php">Jouer</a>
+                <a href="register.php">Inscription</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h1 class="h2">Se connecter</h1>
+
+            <?php foreach ($errorMessages as $message): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($message) ?></div>
+            <?php endforeach; ?>
+
+            <form class="form" method="post">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" 
+                           value="<?= htmlspecialchars((string)($_POST['email'] ?? '')) ?>" 
+                           autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" 
+                           autocomplete="current-password" required>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Connexion</button>
+                    <a class="btn" href="register.php">Créer un compte</a>
+                </div>
+            </form>
+        </div>
+
+       
+    </div>
+</div>
+</body>
+</html>

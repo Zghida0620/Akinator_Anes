@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Résultat - Akinator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg-overlay">
+    <div class="wrapper">
+        <div class="nav">
+            <div class="nav-left">
+                <div class="brand">Akinator <span class="badge">Résultat</span></div>
+            </div>
+           <div class="nav-right">
+    <a href="index.php">Accueil</a>
+    <a href="quiz.php?reset=1">Rejouer</a>
+    
+    <?php if ($navigationData['logged']): ?> 
+        <a href="account.php">Mon compte</a>
+        <a href="account.php?logout=1">Déconnexion</a>
+    <?php else: ?>
+        <a href="login.php">Connexion</a>
+        <a href="register.php">Inscription</a>
+    <?php endif; ?>
+</div>
+        </div>
+
+        <div class="card result-card">
+            <div style="display:flex; justify-content:center;">
+                <?php if (!empty($characterFound['image'])): ?>
+                    <img class="result-img" src="assets/img/<?= htmlspecialchars((string)$characterFound['image']) ?>" alt="Image de <?= htmlspecialchars((string)$characterFound['name']) ?>">
+                <?php else: ?>
+                    <img class="result-img" src="assets/img/genie.png" alt="Image par défaut">
+                <?php endif; ?>
+            </div>
+
+            <div>
+                <h1 class="h2">Je pense à… <span style="color:var(--accent2)"><?= htmlspecialchars((string)$characterFound['name']) ?></span></h1>
+                
+                <?php if (!empty($characterFound['description'])): ?>
+                    <p class="p"><?= htmlspecialchars((string)$characterFound['description']) ?></p>
+                <?php else: ?>
+                   
+                <?php endif; ?>
+
+                <div class="actions">
+                    <a class="btn btn-primary" href="quiz.php?reset=1">Rejouer</a>
+                    <a class="btn" href="account.php">Mon compte</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer"></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Akinator Naruto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg-overlay">
+  <div class="wrapper">
+    <div class="nav">
+      <div class="nav-left">
+        <div class="brand">Akinator <span class="badge">Naruto</span></div>
+      </div>
+     <div class="actions">
+    <?php if (isset($_SESSION['user'])): ?>
+        <a class="btn btn-primary" href="quiz.php">Jouer maintenant</a>
+    <?php else: ?>
+        <a class="btn btn-primary" href="login.php">Se connecter pour jouer</a>
+        <a class="btn" href="register.php">Créer un compte</a>
+    <?php endif; ?>
+</div>
+
+   <div class="hero">
+    <h1>Je devine ton ninja.</h1>
+    <p>Pense à un personnage, réponds uniquement par <strong>Oui</strong> ou <strong>Non</strong>.</p>
+    
+    <div class="actions">
+        <?php if ($navigationData['logged']): ?>
+            <a class="btn btn-primary" href="quiz.php">Jouer</a>
+        <?php else: ?>
+            <a class="btn btn-primary" href="login.php">Se connecter pour jouer</a>
+            <a class="btn" href="register.php">Créer un compte</a>
+        <?php endif; ?>
+    </div>
+</div>
+
+      <div class="card genie-wrap">
+        <img class="genie" src="assets/img/genie.png" alt="Génie Akinator">
+      </div>
+    </div>
+
+
+  </div>
+</div>
+</body>
+</html>

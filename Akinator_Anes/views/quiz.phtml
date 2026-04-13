@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Quiz - Akinator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg-overlay">
+    <div class="wrapper">
+        <div class="nav">
+            <div class="nav-left">
+                <div class="brand">Akinator <span class="badge">Quiz</span></div>
+            </div>
+            <div class="nav-right">
+                <a href="index.php">Accueil</a>
+                <?php if ($navigationData['logged']): ?>
+                    <a href="account.php">Mon compte</a>
+                    <a href="account.php?logout=1">Déconnexion</a>
+                <?php else: ?>
+                    <a href="login.php">Connexion</a>
+                    <a href="register.php">Inscription</a>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <div class="card quiz-card">
+            <?php if (isset($errorMessage)): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($errorMessage) ?></div>
+            <?php endif; ?>
+
+            <h1 class="h2" style="text-align:center; margin-bottom:30px;">
+                <?= htmlspecialchars((string)$currentQuestion['content']) ?>
+            </h1>
+
+            <div class="actions" style="justify-content: center; gap: 20px;">
+                <?php foreach ($availableAnswers as $answer): ?>
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="answer_id" value="<?= (int)$answer['id'] ?>">
+                        <button type="submit" class="btn btn-primary">
+                            <?= htmlspecialchars((string)$answer['content']) ?>
+                        </button>
+                    </form>
+                <?php endforeach; ?>
+            </div>
+
+       
+        </div>
+
+        <div class="footer"></div>
+    </div>
+</div>
+</body>
+</html>
